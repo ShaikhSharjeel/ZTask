@@ -1,0 +1,1887 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Futura PT';
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+
+.navbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 89px;
+    background: transparent;
+    z-index: 10;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 33px;
+    margin-top: 16px;
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    position: relative;
+    left: 100px;
+    margin-top: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    transition: transform 0.3s ease;
+    gap: 8px;
+}
+
+.nav-links a:hover {
+    background-color: white;
+    color: black;  
+    border-radius: 6px;  
+    padding: 6px 12px;
+    
+}
+
+.nav-links img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: brightness(0) invert(1); 
+    transition: filter 0.3s ease;
+}
+
+.nav-links a:hover img {
+    filter: brightness(0); 
+}
+
+/* Login Button */
+.login-btn {
+    background-color: white;
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.login-btn:hover {
+    background-color: #f2f2f2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.login-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* Menu Toggle (for mobile) */
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.menu-toggle img {
+    width: 28px;
+    height: 28px;
+}
+
+.open-icon,
+.close-icon {
+    display: none;
+}
+
+.menu-toggle.show-open .open-icon {
+    display: block;
+}
+
+.menu-toggle.show-close .close-icon {
+    display: block;
+}
+
+/* Mobile Menu Styling */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    background: #ed145a;
+    width: 100%;
+    height: 100vh;
+    z-index: 100;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: 0.3s ease;
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.mobile-nav-links a {
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    text-align: center;
+}
+
+.mobile-nav-links a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav-links img {
+    width: 26px;
+    height: 26px;
+}
+
+.mobile-login-btn {
+    background-color: white;
+    color: black;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.mobile-login-btn:hover {
+    background-color: #f2f2f2;
+    color: #000;
+}
+
+.mobile-login-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Hero Section  */
+
+.hero {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 580px;
+    background-color: #ED145A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
+    text-align: center;
+    color: white;
+    margin-bottom: 0px;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    line-height: 1.4;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+.search-bar {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.location {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: black;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    width: 265px;
+}
+
+.location img {
+    margin-right: 6px;
+}
+
+.search-bar input {
+    border-radius: 8px;
+    border: none;
+    width: 300px;
+    font-size: 16px;
+    position: relative;
+}
+
+.search-icon {
+    background: white;
+    padding: 4px 20px;
+    border-radius: 8px;
+    color: black;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    width: 365px;
+}
+
+.location:hover,
+.search-icon:hover {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.search-icon img {
+    width: 40px;
+}
+
+.hero-images .left-img,
+.hero-images .right-img {
+    position: absolute;
+    width: 230px;
+    top: 140px;
+}
+
+.hero-images .left-img {
+    left: 0;
+}
+
+.hero-images .right-img {
+    right: 0;
+}
+
+/* Brand Section  */
+
+.brand-section {
+    background-color: #FFE8F0;
+    padding: 24px 80px 16px;
+    text-align: center;
+    margin: 0px;
+    border-bottom: 4px solid #fff;
+}
+
+.welcome-text {
+    color: #ED145A;
+    font-weight: 700;
+    font-size: 18px;
+    font-family: 'Futura PT';
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.brand-section .brand-carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.brand-section .brand-carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 0;
+    margin: 0px;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.brand-section .brand-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.brand-section .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+    flex-shrink: 0;
+}
+
+.brand-section .brand img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 5px;
+    background-color: #fff;
+}
+
+.brand-section .brand span {
+    font-size: 12px;
+    color: #333;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.brand-section .scroll-arrow {
+    position: absolute;
+    right: -12px;
+    top: 65%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    padding: 6px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.brand-section .scroll-arrow:hover {
+    transform: translateY(-50%) scale(1.05);
+    transition: 0.3s ease, transform 0.3s ease;
+}
+
+.brand-section .scroll-arrow img {
+    width: 40px;
+    height: 40px;
+}
+
+
+
+/* Category Tabs */
+.category-tabs-section {
+    padding: 10px 16px;
+    overflow-x: auto;
+    background: #fff;
+    margin: 40px;
+}
+
+.category-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    background: #f1f1f1;
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    width: 214px;
+    height: 55px;
+}
+
+
+
+.tab span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    font-family: 'Futura PT';
+}
+
+
+
+.tab img {
+    width: 50px;
+    height: 50px;
+}
+
+/* Food Item Carousel */
+.food-carousel-section {
+    padding: 20px;
+    position: relative;
+    background: #fff;
+    margin: 40px;
+}
+
+.carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    margin: 0px;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.food-item {
+    min-width: 70px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.food-item img {
+    width: 116px;
+    height: 116px;
+    border-radius: 12px;
+    object-fit: cover;
+    background-color: #f6f6f6;
+}
+
+.food-item span {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Scroll Arrow */
+.food-carousel-section .scroll-Right {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    padding: 6px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.food-carousel-section .scroll-Right img {
+    width: 40px;
+    height: 40px;
+}
+
+/* Top Restaurants Section */
+.top-restaurants {
+    padding: 20px;
+    background: #fff;
+    margin: 40px;
+    overflow: hidden;
+
+}
+
+.top-restaurants h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.res-head {
+    display: flex;
+    justify-content: space-between;
+}
+
+.res-head .arrows {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.res-head .arrows .left,
+.res-head .arrows .right {
+    background: #fff;
+    border-radius: 50%;
+    border: 1px solid #DCDCDC;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.res-head .arrows .left:hover,
+.res-head .arrows .right:hover {
+    background-color: #f8f8f8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.res-head .arrows img {
+    width: 12px;
+    height: 12px;
+}
+
+
+.restaurant-cards {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    max-width: 100%;
+}
+
+.restaurant-cards::-webkit-scrollbar {
+    display: none;
+}
+
+.restaurant-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;  
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    flex: 0 0 calc(25% - 12px); 
+    max-width: calc(25% - 12px);
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.5s ease;   
+}
+
+.restaurant-card .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    border-radius: 12px;
+}
+
+.restaurant-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.restaurant-card .logo {
+    position: absolute;
+    top: 108px;
+    left: 12px;
+}
+
+.restaurant-card .logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.restaurant-card .ratings {
+    position: absolute;
+    right: 10px;
+    top: 168px;
+    display: flex;
+    align-items: center;
+    gap: 5px
+}
+
+.restaurant-card .ratings span {
+    color: #EF336F;
+    position: relative;
+    font-size: 16px;
+    top: 2px;
+    font-weight: 550;
+}
+
+.restaurant-card .ratings img {
+    width: 15px;
+    height: 15px;
+}
+
+.restaurant-info {
+    padding: 10px;
+}
+
+.restaurant-info h4 {
+    font-size: 16px;
+    margin: 4px 0;
+}
+
+.restaurant-info p {
+    font-size: 12px;
+    color: #000;
+    margin: 4px 0;
+    font-weight: 600;
+}
+
+.details {
+    font-size: 13px;
+    color: #000;
+    font-weight: 600;
+}
+
+.discount {
+    display: block;
+    background: rgba(239, 51, 111, 1);
+    color: #fff;
+    padding: 4px 6px;
+    font-size: 12px;
+    margin-top: 8px;
+    border-radius: 4px;
+    width: 180px;
+}
+
+.favorite {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 6px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.favorite img {
+    width: 30px;
+    height: 30px;
+}
+
+/* Closed Overlay */
+.restaurant-card.closed .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+.status {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.preorder {
+    font-size: 12px;
+    font-weight: 600;
+    background: #fff;
+    color: #ED145A;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+}
+
+
+/* Brand Carousel */
+.brand-carousel {
+    position: relative;
+    margin: 40px;
+    padding: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.brand-wrapper {
+    display: flex;
+    gap: 16px;
+    flex-wrap: nowrap;
+}
+
+.brand-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.brand-slide {
+     position: relative;
+    flex: 0 0 calc(33.33% - 16px); 
+    border-radius: 12px;
+}
+
+.brand-slide img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Carousel Arrows */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    text-align: center;
+    line-height: 32px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.arrow.left {
+    left: 0;
+}
+
+.arrow.right {
+    right: 0;
+}
+
+
+/* Influencer Section  */
+
+.influencer-section {
+    background-color: #EF336F1F;
+    padding: 50px;
+    border-top: 8px solid white;
+    position: relative;
+    overflow: hidden;
+}
+
+.influencer-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+}
+
+.section-header .arrows {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.section-header .left,
+.section-header .right {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.section-header .arrow:hover {
+    background-color: #f0f0f0;
+}
+
+.section-header .arrow img {
+    width: 12px;
+    height: 12px;
+}
+
+.section-header .vector {
+    position: relative;
+    right: 550px;
+    bottom: 63px;
+}
+
+.influencer-slider {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;   
+    overflow-y: hidden; 
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.influencer-card {
+    flex: 0 0 calc(20% - 16px); 
+    max-width: calc(20% - 16px);
+    text-align: center;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.influencer-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.influencer-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.influencer-card p {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.influencer-slider .discount {
+    width: 85px;
+    position: relative;
+    bottom: 222px;
+}
+
+.influencer-slider .restaurant-card {
+    height: 235px;
+    overflow-y: hidden;
+}
+
+
+/* Mobile app section  */
+.mobile-app-section {
+    padding: 60px 20px;
+}
+
+.mobile-app-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #f6f6f6;
+    border-radius: 16px;
+    padding: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: visible;
+}
+
+.app-left {
+    flex: 1 1 50%;
+    min-width: 280px;
+    z-index: 2;
+}
+
+.app-left h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.app-left p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.store-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.store-btn img {
+    width: 140px;
+    height: auto;
+    cursor: pointer;
+}
+
+.phone {
+    max-width: 100%;
+    height: auto;
+    position: absolute;
+}
+
+.phone-back {
+    left: 84%;
+    transform: translateX(-100%);
+    z-index: 2;
+    width: 340px;
+}
+
+.phone-front {
+    left: 80%;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: 340px;
+}
+
+.logo-bg {
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    width: 85px;
+    z-index: 1;
+}
+
+
+
+/* footer section  */
+
+.footer {
+    background: #BC264A;
+    color: #fff;
+    padding: 40px 80px 20px;
+    font-family: 'Arial', sans-serif;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+}
+
+.footer-container {
+    max-width: 1300px;
+    margin: 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+}
+
+.footer-column h4 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    font-size: 15px;
+    color: #E6E6E6;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.footer-column ul li:hover {
+    color: #fff;
+    text-decoration: underline;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.footer-column.contact p {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #E6E6E6;
+}
+
+.footer-column.contact .note {
+    color: #E6E6E6;
+    font-size: 12px;
+}
+
+.footer-column.download .store-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.footer-column.download img {
+    width: 140px;
+    height: auto;
+    cursor: pointer;
+}
+
+.footer-column.download img:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    border-top: 1px solid #fff3;
+    padding-top: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-left {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+}
+
+.footer-left img {
+    width: 100px;
+}
+
+.footer-left img:hover {
+    transform: rotate(-3deg) scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-right img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.footer-right img:hover {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+
+/* Base adjustments for large screens up to 1440px */
+@media (max-width: 1440px) {
+    .container {
+        max-width: 1180px;
+        padding: 0 1.5rem;
+    }
+
+    .nav-links {
+        left: 160px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .search-icon {
+        width: 320px;
+    }
+
+    .location {
+        width: 240px;
+    }
+
+    .hero-images .left-img,
+    .hero-images .right-img {
+        width: 240px;
+        top: 120px;
+    }
+
+    .brand-section {
+        padding: 24px 60px 16px;
+    }
+
+    .brand-section .brand-carousel {
+        gap: 18px;
+    }
+
+    .brand-section .scroll-arrow {
+        right: -8px;
+    }
+
+    .tab {
+        width: 210px;
+        height: 52px;
+        padding: 7px 10px;
+        gap: 75px;
+    }
+
+    .tab img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .tab span {
+        font-size: 15px;
+    }
+
+    .food-item img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .food-item span {
+        font-size: 13px;
+    }
+
+    .restaurant-card {
+        width: 320px;
+    }
+
+    .brand-carousel {
+        padding: 20px;
+    }
+
+    .brand-slide {
+        width: 430px;
+    }
+
+    .influencer-section {
+        padding: 60px;
+    }
+
+    .section-header h2 {
+        font-size: 28px;
+    }
+
+    .influencer-card {
+        width: 250px;
+    }
+
+    .app-left h2 {
+        font-size: 32px;
+    }
+
+    .app-left p {
+        font-size: 18px;
+        width: 500px;
+    }
+
+    .phone-back,
+    .phone-front {
+        width: 380px;
+    }
+}
+
+/* Additional responsiveness for tablets-1024px */
+@media (max-width: 1024px) {
+    .nav-links {
+        left: 118px;
+        margin-top: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .navbar .logo img {
+        height: 25px;
+    }
+
+    .search-icon,
+    .location {
+        width: 90%;
+        justify-content: flex-start;
+    }
+
+    .hero-images .left-img,
+    .hero-images .right-img {
+        width: 200px;
+        top: 160px;
+    }
+
+    .brand-section {
+        padding: 20px 40px 14px;
+    }
+
+    .welcome-text {
+        font-size: 16px;
+    }
+
+    .brand-section .brand img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .brand-section .scroll-arrow img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .category-tabs {
+        justify-content: center;
+    }
+
+    .category-tabs-section {
+        margin: 30px 20px;
+        padding: 8px 12px;
+    }
+
+    .tab {
+        width: 170px;
+        height: 50px;
+        padding: 6px 10px;
+    }
+
+    .tab img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .tab span {
+        font-size: 14px;
+    }
+
+    .food-carousel-section {
+        padding: 0px;
+        margin: 30px;
+    }
+
+    .food-item img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .food-item span {
+        font-size: 13px;
+    }
+
+    .carousel {
+        gap: 14px;
+    }
+
+    .scroll-right img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .top-restaurants {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .restaurant-cards {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    .restaurant-card {
+        min-width: 220px;
+    }
+
+    .discount {
+        width: 180px;
+    }
+
+    .brand-carousel {
+        padding: 0px;
+    }
+
+    .brand-wrapper {
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+    }
+
+    .arrow.left {
+        left: -16px;
+    }
+
+    .arrow.right {
+        right: -15px;
+    }
+
+    .brand-slide img {
+        width: 410px;
+    }
+
+    .brand-wrapper {
+        overflow: hidden;
+    }
+
+    .influencer-section {
+        padding: 40px 24px;
+    }
+
+    .section-header h2 {
+        font-size: 20px;
+    }
+
+    .influencer-card {
+        width: 180px;
+    }
+
+    .section-header .vector {
+        bottom: 43px;
+        right: 400px;
+    }
+
+    .mobile-app-content {
+        padding: 30px;
+        justify-content: center;
+    }
+
+    .app-left {
+        flex: 1 1 100%;
+        text-align: left;
+    }
+
+    .store-buttons {
+        justify-content: left;
+    }
+
+    .phone-back {
+        width: 325px;
+        left: 65%;
+        top: -15%;
+        transform: translateX(-50%);
+    }
+
+    .phone-front {
+        width: 325px;
+        left: 77%;
+        top: -16%;
+        transform: translateX(-50%);
+    }
+
+    .logo-bg {
+        right: 0px;
+        bottom: 0px;
+        width: 80px;
+    }
+}
+
+/* For smaller screens like mobile-768px */
+@media (max-width: 768px) {
+
+    .nav-links,
+    .login-btn {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+
+    .hero {
+        height: auto;
+        padding: 100px 20px 60px 20px;
+        flex-direction: column;
+    }
+
+    .hero-content h1 {
+        font-size: 24px;
+        line-height: 1.4;
+    }
+
+    .search-bar {
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .location,
+    .search-icon {
+        width: 100%;
+    }
+
+    .hero-images .left-img,
+    .hero-images .right-img {
+        display: none;
+    }
+
+    .brand-section {
+        padding: 20px 24px 12px;
+        text-align: center;
+    }
+
+    .welcome-text {
+        justify-content: flex-start;
+        font-size: 15px;
+    }
+
+    .brand-section .brand-carousel {
+        gap: 16px;
+    }
+
+    .brand-section .brand img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .brand-section .brand span {
+        font-size: 11px;
+    }
+
+    .brand-section .scroll-arrow {
+        right: -12px;
+    }
+
+    .brand-section .scroll-arrow img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .category-tabs-section {
+        margin: 24px 10px;
+        padding: 8px;
+    }
+
+    .category-tabs {
+        justify-content: flex-start;
+    }
+
+    .tab {
+        width: 150px;
+        height: 48px;
+        padding: 6px 8px;
+        gap: 6px;
+    }
+
+    .tab img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .tab span {
+        font-size: 13px;
+    }
+
+    .food-carousel-section {
+        padding: 14px 10px;
+        margin: 24px 10px;
+    }
+
+    .food-item img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .food-item span {
+        font-size: 12px;
+    }
+
+    .carousel {
+        gap: 12px;
+    }
+
+    .scroll-right {
+        right: -10px;
+    }
+
+    .scroll-right img {
+        width: 15px;
+        height: 20px;
+    }
+
+    .top-restaurants {
+        padding: 0px;
+        margin: 20px;
+    }
+
+    .top-restaurants h2 {
+        font-size: 18px;
+    }
+
+    .res-head {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .res-head .arrows {
+        margin-bottom: 0;
+    }
+
+    .restaurant-card .logo img {
+        width: 35px;
+        height: 35px;
+        position: relative;
+        bottom: 15px;
+    }
+
+    .restaurant-card .ratings span {
+        font-size: 14px;
+    }
+
+    .restaurant-card .ratings img {
+        width: 13px;
+        height: 13px;
+    }
+
+    .restaurant-info h4 {
+        font-size: 14px;
+    }
+
+    .restaurant-info p,
+    .details,
+    .discount {
+        font-size: 11px;
+    }
+
+    .discount {
+        padding: 3px 5px;
+        max-width: 100%;
+        top: -200px;
+    }
+
+    .restaurant-card img {
+        height: 130px;
+    }
+
+    .restaurant-card .overlay {
+        height: 130px;
+    }
+
+    .restaurant-card.closed .overlay {
+        height: 130px;
+    }
+
+    .favorite img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .brand-carousel {
+        margin: 20px 16px;
+        padding: 16px;
+
+
+    }
+
+    .brand-wrapper {
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+    }
+
+    .brand-slide {
+        width: 75vw;
+
+    }
+
+    .arrow {
+        width: 28px;
+        height: 28px;
+    }
+
+    .arrow.left {
+        left: 0px;
+    }
+
+    .arrow.right {
+        right: 0px;
+    }
+
+    .arrow img {
+        width: 14px;
+        height: 15px;
+    }
+
+    .section-header .vector {
+        bottom: 43px;
+        right: 275px;
+    }
+
+    .influencer-slider {
+        overflow: hidden;
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+    }
+
+    .influencer-card {
+        width: 160px;
+    }
+
+    .mobile-app-content {
+        padding: 30px;
+        justify-content: center;
+    }
+
+    .app-left {
+        flex: 1 1 100%;
+        text-align: left;
+    }
+
+    .app-left h2 {
+        font-size: 20px;
+    }
+
+    .app-left p {
+        font-size: 12px;
+        width: 300px;
+    }
+
+    .store-buttons {
+        justify-content: left;
+    }
+
+    .phone-back {
+        width: 290px;
+        left: 65%;
+        top: -15%;
+        transform: translateX(-50%);
+    }
+
+    .phone-front {
+        width: 290px;
+        left: 79%;
+        top: -16%;
+        transform: translateX(-50%);
+    }
+
+    .logo-bg {
+        right: 0px;
+        bottom: 0px;
+        width: 80px;
+    }
+
+    .footer-left {
+        font-size: 12px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 20px;
+        line-height: 1.4;
+        margin: 20px;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        gap: 16px;
+        width: 300px;
+    }
+
+    .brand-section {
+        padding: 16px;
+    }
+
+    .brand-section .brand-carousel {
+        gap: 14px;
+    }
+
+    .brand-section .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-section .brand span {
+        font-size: 10px;
+    }
+
+    .brand-section .scroll-arrow {
+        right: -9px;
+        top: 60%;
+    }
+
+    .brand-section .scroll-arrow img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .category-tabs-section {
+        margin: 16px 8px;
+        padding: 6px;
+    }
+
+    .tab {
+        width: 130px;
+        height: 45px;
+        padding: 5px 6px;
+        gap: 5px;
+    }
+
+    .tab img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .tab span {
+        font-size: 12px;
+    }
+
+    .food-carousel-section {
+        padding: 10px 8px;
+        margin: 16px 8px;
+    }
+
+    .food-item img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .food-item span {
+        font-size: 11px;
+    }
+
+    .carousel {
+        gap: 10px;
+    }
+
+    .scroll-right {
+        display: none;
+    }
+
+    .restaurant-card {
+        min-width: 200px;
+    }
+
+    .restaurant-info {
+        padding: 8px;
+    }
+
+    .restaurant-card .ratings {
+        top: 155px;
+        right: 8px;
+    }
+
+    .restaurant-card .logo {
+        top: 100px;
+        left: 10px;
+    }
+
+    .brand-carousel {
+        margin: 16px 12px;
+        padding: 12px;
+    }
+
+    .brand-slide {
+        width: 85vw;
+    }
+
+    .brand-wrapper {
+        gap: 20px;
+    }
+
+    .brand-slide img {
+        height: 120px;
+        object-fit: contain;
+        width: 322px;
+    }
+
+    .arrow {
+        width: 24px;
+        height: 24px;
+    }
+
+    .arrow img {
+        width: 12px;
+        height: 18px;
+    }
+
+    .influencer-section {
+        padding: 32px 16px;
+    }
+
+    .section-header {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .section-header h2 {
+        font-size: 18px;
+    }
+
+    .influencer-card {
+        width: 140px;
+    }
+
+    .section-header .vector {
+        bottom: 33px;
+        right: 120px;
+    }
+
+    .section-header .left,
+    .section-header .right {
+        width: 28px;
+        height: 28px;
+    }
+
+    .section-header .arrow img {
+        width: 10px;
+        height: 10px;
+    }
+
+    .mobile-app-content {
+        flex-direction: column;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .app-left h2 {
+        font-size: 22px;
+    }
+
+    .app-left p {
+        font-size: 14px;
+    }
+
+    .store-buttons {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .store-btn img {
+        width: 120px;
+    }
+
+    .phone-back,
+    .phone-front {
+        display: none;
+    }
+
+    .logo-bg {
+        display: none;
+    }
+
+    .footer-column.download .store-buttons {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .footer-container {
+        margin: 15px;
+    }
+
+    .footer-left {
+        margin-bottom: 10px;
+    }
+
+}
